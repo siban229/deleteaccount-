@@ -1,18 +1,81 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z'/></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#3b82f6" />
-    <title>Delete Account Request - Google Play Console</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-DG7_Bdcz.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-LcCmxvGL.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete your Vanity Agro account</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(1rem, 6vw, 4rem); background: #f1f5ef; color: #182820; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 43rem; margin: auto; padding: clamp(1.25rem, 5vw, 3rem); background: white; border: 1px solid #d7e2d9; border-radius: 1rem; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.7rem); line-height: 1.15; margin: .25rem 0 1rem; }
+    h2 { font-size: 1.2rem; margin: 1.65rem 0 .4rem; }
+    p { margin: 0 0 .75rem; }
+    .developer { color: #365745; }
+    summary, button { background: #18553a; color: white; padding: .65rem 1rem; border: 0; border-radius: .45rem; font: inherit; font-weight: 650; cursor: pointer; }
+    summary { width: fit-content; }
+    form { margin-top: 1rem; }
+    label { display: block; font-weight: 650; }
+    input, select, textarea { display: block; width: 100%; margin: .25rem 0 1rem; padding: .65rem; border: 1px solid #6b8273; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+    #request-status { margin-top: .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="developer">Google Play developer: SM_Technologies</p>
+    <h1>Delete your Vanity Agro account</h1>
+    <p>Request permanent deletion of your account and associated data.</p>
+    <details>
+      <summary>Request account deletion</summary>
+      <form id="deletion-form" method="post">
+        <label for="account-id">Account ID or username</label>
+        <input id="account-id" name="accountId" autocomplete="username" required>
+
+        <label for="email">Your registered email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="reason">Reason to delete</label>
+        <select id="reason" name="reason" required>
+          <option value="">Select a reason</option>
+          <option>I no longer use this application</option>
+          <option>Privacy or data security concerns</option>
+          <option>Too many notifications or unwanted emails</option>
+          <option>The app does not meet my needs</option>
+          <option>Technical issues or bugs</option>
+          <option>Other</option>
+        </select>
+
+        <div id="other-reason" hidden>
+          <label for="reason-details">Please specify your reason</label>
+          <textarea id="reason-details" name="reasonDetails" rows="3" disabled></textarea>
+        </div>
+        <p>Never include your password or a verification code.</p>
+        <button type="submit">Submit deletion request</button>
+        <p id="request-status" role="status"></p>
+      </form>
+    </details>
+
+    <h2>Data that gets deleted</h2>
+    <p>Deletion covers your account and the personal data associated with it, including your profile, registered contact details, sign-in records, and app activity, uploads, or preferences associated with your account.</p>
+
+    <h2>Data that may be retained</h2>
+    <p>Financial transaction records may be kept for as long as applicable legal or financial recordkeeping rules require. Aggregated usage statistics that cannot identify you may also be kept.</p>
+  </main>
+  <script>
+    const form = document.querySelector('#deletion-form');
+    const reason = document.querySelector('#reason');
+    const details = document.querySelector('#reason-details');
+    reason.addEventListener('change', () => {
+      const showDetails = reason.value === 'Other';
+      document.querySelector('#other-reason').hidden = !showDetails;
+      details.disabled = !showDetails;
+      details.required = showDetails;
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.querySelector('#request-status').textContent =
+        'Request delivery is currently unavailable. Your request was not sent.';
+    });
+  </script>
+</body>
 </html>
