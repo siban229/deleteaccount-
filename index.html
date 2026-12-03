@@ -12,12 +12,8 @@
     h2 { font-size: 1.2rem; margin: 1.65rem 0 .4rem; }
     p { margin: 0 0 .75rem; }
     .developer { color: #365745; }
-    summary, button { background: #18553a; color: white; padding: .65rem 1rem; border: 0; border-radius: .45rem; font: inherit; font-weight: 650; cursor: pointer; }
-    summary { width: fit-content; }
-    form { margin-top: 1rem; }
-    label { display: block; font-weight: 650; }
-    input, select, textarea { display: block; width: 100%; margin: .25rem 0 1rem; padding: .65rem; border: 1px solid #6b8273; border-radius: .35rem; background: white; color: inherit; font: inherit; }
-    #request-status { margin-top: .75rem; }
+    .request { display: inline-block; background: #18553a; color: white; padding: .65rem 1rem; border-radius: .45rem; font-weight: 650; margin: .25rem 0 .75rem; }
+    .support-address { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -25,35 +21,9 @@
     <p class="developer">Google Play developer: SM_Technologies</p>
     <h1>Delete your Vanity Agro account</h1>
     <p>Request permanent deletion of your account and associated data.</p>
-    <details>
-      <summary>Request account deletion</summary>
-      <form id="deletion-form" method="post">
-        <label for="account-id">Account ID or username</label>
-        <input id="account-id" name="accountId" autocomplete="username" required>
-
-        <label for="email">Your registered email address</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-
-        <label for="reason">Reason to delete</label>
-        <select id="reason" name="reason" required>
-          <option value="">Select a reason</option>
-          <option>I no longer use this application</option>
-          <option>Privacy or data security concerns</option>
-          <option>Too many notifications or unwanted emails</option>
-          <option>The app does not meet my needs</option>
-          <option>Technical issues or bugs</option>
-          <option>Other</option>
-        </select>
-
-        <div id="other-reason" hidden>
-          <label for="reason-details">Please specify your reason</label>
-          <textarea id="reason-details" name="reasonDetails" rows="3" disabled></textarea>
-        </div>
-        <p>Never include your password or a verification code.</p>
-        <button type="submit">Submit deletion request</button>
-        <p id="request-status" role="status"></p>
-      </form>
-    </details>
+    <p>Include your registered Vanity Agro email address and your account ID or username, if you know it. The reason for deletion is optional. Never include a password or verification code.</p>
+    <a class="request" href="mailto:sibanhipparage456@gmail.com?subject=Vanity%20Agro%20account%20deletion%20request&amp;body=Please%20delete%20my%20Vanity%20Agro%20account%20and%20associated%20data.%0D%0A%0D%0ARegistered%20email%20address%3A%20%0D%0AAccount%20ID%20or%20username%20(if%20known)%3A%20%0D%0AReason%20(optional)%3A%20">Email a deletion request</a>
+    <p>The link opens a draft in your email app. Fill in your account details and send it. You can also send the request directly to <strong class="support-address">sibanhipparage456@gmail.com</strong>.</p>
 
     <h2>Data that gets deleted</h2>
     <p>Deletion covers your account and the personal data associated with it, including your profile, registered contact details, sign-in records, and app activity, uploads, or preferences associated with your account.</p>
@@ -61,21 +31,5 @@
     <h2>Data that may be retained</h2>
     <p>Financial transaction records may be kept for as long as applicable legal or financial recordkeeping rules require. Aggregated usage statistics that cannot identify you may also be kept.</p>
   </main>
-  <script>
-    const form = document.querySelector('#deletion-form');
-    const reason = document.querySelector('#reason');
-    const details = document.querySelector('#reason-details');
-    reason.addEventListener('change', () => {
-      const showDetails = reason.value === 'Other';
-      document.querySelector('#other-reason').hidden = !showDetails;
-      details.disabled = !showDetails;
-      details.required = showDetails;
-    });
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      document.querySelector('#request-status').textContent =
-        'Request delivery is currently unavailable. Your request was not sent.';
-    });
-  </script>
 </body>
 </html>
