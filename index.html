@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delete your Vanity Agro account</title>
+  <title>Delete your account</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: clamp(1rem, 6vw, 4rem); background: #f1f5ef; color: #182820; font: 1rem/1.6 system-ui, sans-serif; }
@@ -12,18 +12,33 @@
     h2 { font-size: 1.2rem; margin: 1.65rem 0 .4rem; }
     p { margin: 0 0 .75rem; }
     .developer { color: #365745; }
-    .request { display: inline-block; background: #18553a; color: white; padding: .65rem 1rem; border-radius: .45rem; font-weight: 650; margin: .25rem 0 .75rem; }
+    .request { display: inline-block; background: #18553a; color: white; padding: .65rem 1rem; border: 0; border-radius: .45rem; font: inherit; font-weight: 650; margin: .25rem 0 .75rem; cursor: pointer; }
+    form { margin-top: .75rem; }
+    label { display: block; font-weight: 650; }
+    input, textarea { width: 100%; margin: .25rem 0 1rem; padding: .6rem; border: 1px solid #6b8273; border-radius: .35rem; font: inherit; }
     .support-address { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
   <main>
     <p class="developer">Google Play developer: SM_Technologies</p>
-    <h1>Delete your Vanity Agro account</h1>
+    <h1>Delete your account</h1>
     <p>Request permanent deletion of your account and associated data.</p>
     <p>Include your registered Vanity Agro email address and your account ID or username, if you know it. The reason for deletion is optional. Never include a password or verification code.</p>
-    <a class="request" href="mailto:sibanhipparage456@gmail.com?subject=Vanity%20Agro%20account%20deletion%20request&amp;body=Please%20delete%20my%20Vanity%20Agro%20account%20and%20associated%20data.%0D%0A%0D%0ARegistered%20email%20address%3A%20%0D%0AAccount%20ID%20or%20username%20(if%20known)%3A%20%0D%0AReason%20(optional)%3A%20">Email a deletion request</a>
-    <p>The link opens a draft in your email app. Fill in your account details and send it. You can also send the request directly to <strong class="support-address">sibanhipparage456@gmail.com</strong>.</p>
+    <details id="request-details" hidden>
+      <summary class="request">Email a deletion request</summary>
+      <form id="request-form">
+        <label for="email">Registered email address</label>
+        <input id="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="account">Account ID or username (if known)</label>
+        <input id="account" autocomplete="username" maxlength="128">
+        <label for="reason">Reason for deletion (optional)</label>
+        <textarea id="reason" rows="3" maxlength="500"></textarea>
+        <button class="request" type="submit">Open email draft</button>
+        <p>Tap Send in your email app to submit the request.</p>
+      </form>
+    </details>
+    <p hidden>If a draft doesn’t open, send the request directly to <a id="support-email" class="support-address" href="mailto:sibanhipparage456@gmail.com">sibanhipparage456@gmail.com</a>.</p>
 
     <h2>Data that gets deleted</h2>
     <p>Deletion covers your account and the personal data associated with it, including your profile, registered contact details, sign-in records, and app activity, uploads, or preferences associated with your account.</p>
@@ -31,5 +46,26 @@
     <h2>Data that may be retained</h2>
     <p>Financial transaction records may be kept for as long as applicable legal or financial recordkeeping rules require. Aggregated usage statistics that cannot identify you may also be kept.</p>
   </main>
+  <script>
+    const form = document.querySelector('#request-form');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = document.querySelector('#email').value.trim();
+      const account = document.querySelector('#account').value.trim();
+      const reason = document.querySelector('#reason').value.trim();
+      const subject = 'Vanity Agro account deletion request';
+      const body = [
+        'Please delete my Vanity Agro account and associated data.',
+        '',
+        'Registered email address: ' + email,
+        'Account ID or username: ' + (account || 'Not provided'),
+        'Reason: ' + (reason || 'Not provided')
+      ].join('\r\n');
+      const recipient = document.querySelector('#support-email').getAttribute('href');
+      window.location.href = recipient + '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    });
+    document.querySelector('#request-details').hidden = false;
+  </script>
 </body>
 </html>
